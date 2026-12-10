@@ -1,0 +1,7 @@
+###Cómo ejecutar scripts de Python
+
+Instalación de un editor de código o IDE
+Creación de un archivo Python
+Instalar la extensión de Python > code --install-extension ms-python.python
+Seleccionar un intérprete de Python >  Ctrl + Shift + P >  Python: Select Interpreter
+Ejecutar tu script de Python >  python main.py

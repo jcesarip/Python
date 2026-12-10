@@ -1,0 +1,121 @@
+######¿Qué son las listas y cómo funcionan?
+
+Vamos a aprender sobre listas, tuplas y rangos, que son tres tipos básicos de secuencias usadas en Python.
+
+##¿Qué es una lista?
+El tipo de dato lista es una secuencia ordenada de elementos que pueden estar compuestos por cadenas, números o incluso otras listas. Las listas son mutables y usan indexación basada en cero, lo que significa que el primer elemento de la lista está en el índice cero.
+
+Sintaxis básica para una lista:
+    cities = ['Los Angeles', 'London', 'Tokyo']
+
+##Acceder a elementos de una lista
+referenciar su número de índice en la secuencia
+    cities = ['Los Angeles', 'London', 'Tokyo']
+    cities[0] # 'Los Angeles
+
+El indexado negativo se usa para acceder a elementos comenzando desde el final de la lista en lugar del principio en el índice 0
+    cities = ['Los Angeles', 'London', 'Tokyo']
+    cities[-1] # 'Tokyo'
+
+
+### Usar el constructor list()
+Otra forma de crear una lista es usar la estructura list(). La estructura list() se usa para convertir un iterable en una lista así:    
+    developer = 'Jessica'
+    list(developer) # ['J', 'e', 's', 's', 'i', 'c', 'a']
+
+Un iterable es un tipo especial de objeto que puede ser recorrido uno por uno.
+
+### Obtener la longitud de una lista
+usar la función len() así:
+    numbers = [1, 2, 3, 4, 5]
+    len(numbers) # 5
+
+###  Actualizar elementos de una lista
+actualizar un valor en un índice particular, puedes hacer algo así:
+
+    programming_languages = ['Python', 'Java', 'C++', 'Rust']
+    programming_languages[0] = 'JavaScript'
+    print(programming_languages) # ['JavaScript', 'Java', 'C++', 'Rust']
+
+Las listas son mutables, puedes actualizar cualquier elemento en la lista siempre que pases un número de índice válido. Si pasas un índice (ya sea positivo o negativo) que está fuera de los límites de la lista, recibirás un IndexError:
+
+programming_languages = ['Python', 'Java', 'C++', 'Rust']
+programming_languages[10] = 'JavaScript'
+
+"""
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+IndexError: list assignment index out of range
+"""
+
+### Eliminar elementos de una lista
+eliminar un elemento de una lista puedes usar la palabra clave del así:
+    developer = ['Jane Doe', 23, 'Python Developer']
+    del developer[1]
+    print(developer) # ['Jane Doe', 'Python Developer']
+
+### Comprobar si un elemento está en una lista
+verificar si un elemento está dentro de la lista. Para hacer eso, puedes usar la palabra clave in así:
+
+    programming_languages = ['Python', 'Java', 'C++', 'Rust']
+    'Rust' in programming_languages # True
+    'JavaScript' in programming_languages # False
+
+###  Trabajar con listas anidadas
+tener listas anidadas dentro de otras listas así:
+    developer = ['Alice', 25, ['Python', 'Rust', 'C++']]
+
+Para acceder a la lista anidada, necesitarás acceder a ella usando el índice 2 ya que las listas usan índices basados en cero:
+    developer = ['Alice', 25, ['Python', 'Rust', 'C++']]
+    developer[2] # ['Python', 'Rust', 'C++']
+
+para acceder al segundo idioma de esa lista anidada, necesitarás acceder a él usando el índice 1 así:
+    developer = ['Alice', 25, ['Python', 'Rust', 'C++']]
+    developer[2][1] # 'Rust' 
+
+### Desempaquetar valores de una lista
+Otra técnica común utilizada con listas es desempaquetar valores.
+Desempaquetar valores de una lista es una técnica usada para asignar valores de una lista a nuevas variables. 
+
+developer = ['Alice', 34, 'Rust Developer']
+    name, age, job = developer
+    print(name) # 'Alice'
+    print(age) # 34
+    print(job) # 'Rust Developer'
+
+Si necesitas recolectar cualquier elemento restante de una lista, puedes usar el operador asterisco (*) así:
+
+    developer = ['Alice', 34, 'Rust Developer']
+    name, *rest = developer
+    print(name) # 'Alice'
+    print(rest) # [34, 'Rust Developer']
+
+En este ejemplo, name seguirá teniendo el valor 'Alice', y rest es una lista de dos elementos: el número 34 y la cadena 'Rust Developer'.
+
+Sin una variable con asterisco como *rest, si el número de variables a la izquierda del operador de asignación no coincide con el número de elementos en la lista, recibirás un ValueError:
+
+developer = ['Alice', 34, 'Rust Developer']
+name, age, job, city = developer
+
+"""
+Traceback (most recent call last):
+  File "<stdin>", line 2, in <module>
+ValueError: not enough values to unpack (expected 4, got 3)
+"""
+
+### Cortar listas
+El último concepto que veremos es el operador slice (:). Similar a las cadenas, puedes acceder a porciones de una lista usando el operador slice de esta manera:
+
+    desserts = ['Cake', 'Cookies', 'Ice Cream', 'Pie', 'Brownies']
+    desserts[1:4] # ['Cookies', 'Ice Cream', 'Pie']
+
+Otra cosa que puedes hacer con el operador de corte : es especificar un intervalo de paso que determina cuánto incrementar entre los índices. Supongamos que tienes una lista de números como esta:
+
+numbers = [1, 2, 3, 4, 5, 6]
+Si quieres extraer una lista de solo números pares, puedes usar el operador de slicing así:
+
+numbers = [1, 2, 3, 4, 5, 6]
+numbers[1::2] # [2, 4, 6]
+El primer número par está en el índice 1, así que ese será el índice de inicio. Como queremos recorrer hasta el final de la lista, omitimos el índice de fin. Por último, especificamos 2 para el intervalo de paso opcional, de modo que solo incrementará en 2 en lugar del valor predeterminado 1.
+
+Las listas son una estructura de datos útil y flexible que usarás mucho en tus programas de Python.

@@ -26,12 +26,13 @@ my_boolean_var = True
 print(type(my_boolean_var))  # <class 'bool'>
 
 ###ISINSTANCE()
-verificar que una variable en particular sea de un tipo específico antes de realizar operaciones sobre ella. Aquí es donde la función isinstance() resulta útil.
+Se usa para verificar si una variable coincide con un tipo de dato específico. Aquí es donde la función isinstance() resulta útil.
 
 account_balance = '12'
 isinstance(account_balance, int) # False
 
 La función isinstance() también te permite verificar múltiples tipos a la vez.
+El resultado es True si el valor es una instancia de cualquiera de los tipos listados
 
 account_balance = 12
 isinstance(account_balance, (int, float)) # True

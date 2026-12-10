@@ -1,7 +1,9 @@
 El corte de cadenas te permite extraer una porción de una cadena o trabajar solo con una parte específica de ella.
 
 Ejemplos:
-string[start:stop]
+str[start:stop:step]
+
+El índice start especifica dónde comienza la extracción. El índice stop no es inclusivo, por lo que el carácter en ese índice no se incluye. El step especifica el intervalo entre índices seleccionados y por defecto es 1.
 
 Si deseas extraer caracteres desde un cierto índice hasta otro, simplemente separa los índices start y stop con dos puntos:
 

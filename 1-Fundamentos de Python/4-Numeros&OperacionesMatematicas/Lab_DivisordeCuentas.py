@@ -34,8 +34,13 @@ print(f'Bill per person: {final_bill}') #Bill per person: 62.1343749999999
 
 #Paso8 redondear el resultado final.
 each_pays =  round(final_bill,2)
-print(f'Each person pays: {each_pays}') #Each person pays: 62.13
+print(f'Each person pays: {each_pays}') #Each person pays: 62.1
 
+#Paso 9 /10 
+#Observa que each_pays se imprimió como 62.1 en lugar de 62.10. Eso es porque round() devuelve un float, y Python no imprime ceros finales para floats. Aquí es donde ayuda el formato de números. round() te da un número con el que puedes seguir calculando, y el especificador de formato :.2f controla cómo se muestra ese número.
+
+each_pays = round(final_bill, 2)
+print(f'Each person pays: {each_pays:.2f}') #Each person pays: 62.10
 
 
 

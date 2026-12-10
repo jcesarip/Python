@@ -1,0 +1,12 @@
+###Cómo usar la consola interactiva de Python
+A veces puede que quieras probar un pequeño fragmento de código Python sin crear un programa completo. La consola interactiva de Python te permite hacer eso.
+
+
+Abre una app de terminal, escribe python
+
+El intérprete de Python sigue un ciclo de lectura-evaluación-impresión (REPL). Lee tu entrada, la evalúa, imprime el resultado y luego regresa al prompt >>>.
+
+Para salir de la consola interactiva, escribe exit(), presiona Ctrl + D en macOS o Linux, o presiona Ctrl + Z seguido de Enter en Windows.
+
+Usar la consola interactiva de Python es ideal para pequeños experimentos con código o exploraciones básicas. 
+

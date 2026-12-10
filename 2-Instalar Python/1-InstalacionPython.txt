@@ -1,0 +1,4 @@
+¿Cómo instalar, configurar y usar Python en tu entorno local?
+
+Descargar Python > https://www.python.org/
+Verificar la instalación > python --version

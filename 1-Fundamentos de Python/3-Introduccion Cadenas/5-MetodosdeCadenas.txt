@@ -65,6 +65,9 @@ my_str = 'hello world'
 world_index = my_str.find('world')
 print(world_index)  # 6
 
+city = 'Los Angeles'
+print(city.find('New')) # -1
+
 ###
 count(substring): Devuelve el número de ocurrencias no superpuestas de una subcadena en una cadena.
 
@@ -99,4 +102,14 @@ title(): Devuelve una nueva cadena con la primera letra de cada palabra en mayú
 my_str = 'hello world'
 title_case_my_str = my_str.title()
 print(title_case_my_str)  # Hello World
+
+####Más operaciones con cadenas 
+Límites negativos en rebanado: Los límites de rebanado pueden contar hacia atrás desde el final de una cadena. Por ejemplo, [-3:] extrae sus últimos tres caracteres:
+
+employee_code = 'DEV-2026-JD-001'
+print(employee_code[-3:]) # 001
+
+Encadenamiento de métodos: Puedes llamar a varios métodos de cadena en una sola expresión. Cada método opera sobre el resultado de la llamada anterior:
+name = '  jANE dOE  '
+print(name.strip().title()) # Jane Doe
 
