@@ -1,0 +1,76 @@
+Qué son las comprensiones de listas y cuáles son algunas funciones útiles para trabajar con listas
+
+Durante las últimas lecciones, te has estado familiarizando con el trabajo con bucles como este:
+
+    even_numbers = []
+    for num in range(21):
+        if num % 2 == 0:
+            even_numbers.append(num)
+    print(even_numbers)
+
+Este ejemplo crea una nueva lista vacía llamada even_numbers y recorre una secuencia de números entre 0 y 20. Dentro del ciclo, hay una condición que verifica si el número actual tiene un residuo de 0 al dividirse por 2. Esto se usa para determinar si el número es par. Si la condición es True, entonces el num actual se agrega al final de la lista even_numbers. Finalmente, imprimimos la lista even_numbers en la consola.
+
+¿Qué es la comprensión de listas?
+La comprensión de listas te permite crear una nueva lista en una sola línea combinando un bucle y una condición directamente dentro de corchetes. Esto hace que el código sea más corto y, a menudo, más fácil de leer.
+
+Aquí está el ejemplo refactorizado de antes usando corchetes:
+
+    even_numbers = [num for num in range(21) if num % 2 == 0]
+    print(even_numbers)
+
+La comprensión de listas recorre los números desde 0 hasta 20 e incluye solo aquellos que son divisibles por 2. Este enfoque es más compacto y elimina la necesidad de un ciclo y un bloque condicional separados.
+
+Uso de expresiones condicionales en comprensiones de listas
+Veamos otro ejemplo para que puedas entender mejor cómo funciona la comprensión de listas:
+
+    numbers = [1, 2, 3, 4, 5]
+    result = [(num, 'Even') if num % 2 == 0 else (num, 'Odd') for num in numbers]
+    print(result)
+
+En este ejemplo, tenemos una lista de números y queremos crear una nueva lista de tuplas que indiquen cuáles números son pares o impares. En la primera parte de la comprensión de listas, usamos una expresión condicional if/else para verificar si el número es divisible por 2. Si es así, el resultado es una tupla con ese número seguida de la palabra Even. De lo contrario, el resultado es una tupla con el número seguida de la palabra Odd.
+
+Aquí está cómo se ve el resultado impreso en la consola:
+
+    [(1, 'Odd'), (2, 'Even'), (3, 'Odd'), (4, 'Even'), (5, 'Odd')]
+
+Filtrar listas con FILTER()
+Otra forma de crear una lista a partir de un iterable existente es la función filter().
+
+    words = ['tree', 'sky', 'mountain', 'river', 'cloud', 'sun']
+    def is_long_word(word):
+        return len(word) > 4
+    long_words = list(filter(is_long_word, words))
+    print(long_words) # ['mountain', 'river', 'cloud']
+
+La función filter() se usa para seleccionar elementos de un iterable que cumplen una condición específica. La función filter() acepta una función y un iterable como argumentos.
+
+### Transformar listas con MAP()
+Otra función que debes conocer es la función map(), que toma un iterable y aplica una función a cada uno de sus elementos. 
+
+    celsius = [0, 10, 20, 30, 40]
+    def to_fahrenheit(temp):
+        return (temp * 9/5) + 32
+    fahrenheit = list(map(to_fahrenheit, celsius))
+    print(fahrenheit) # [32.0, 50.0, 68.0, 86.0, 104.0]
+
+Al igual que la función filter(), map() acepta una función y un iterable como argumentos. La función to_fahrenheit toma una temperatura y la convierte de Celsius a Fahrenheit.
+
+### Sumar valores con SUM()
+Esta función se usa para obtener la suma de un iterable como una lista o una tupla.
+
+    numbers = [5, 10, 15, 20]
+    total = sum(numbers)
+    print(total) # Result: 50
+
+También puede pasar un argumento opcional start que establece el valor inicial para la suma.
+
+    numbers = [5, 10, 15, 20]
+    total = sum(numbers, 10) # positional argument
+    print(total) # 60
+
+También puede optar por usar el argumento start como un argumento de palabra clave en lugar de esto:
+
+    numbers = [5, 10, 15, 20]
+    total = sum(numbers, start=10) # keyword argument
+    print(total) # 60
+
